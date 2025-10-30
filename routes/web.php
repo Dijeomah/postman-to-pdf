@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PostmanConverterController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -13,6 +14,10 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
+//Route::get('/', function () {
+//    return view('welcome');
+//});
+
+Route::get('/', [PostmanConverterController::class, 'index'])->name('home');
+Route::post('/convert', [PostmanConverterController::class, 'convert'])->name('convert');
+Route::get('/download/{filename}', [PostmanConverterController::class, 'download'])->name('download');
